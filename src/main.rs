@@ -20,7 +20,14 @@ struct Index {
 #[template(path = "category.html")]
 struct Category {
     name: String,
-    articles: Vec<String>,
+    articles: Vec<ArticleEntry>,
+}
+
+/// An entry in the category's article list.
+struct ArticleEntry {
+    name: String,
+    /// The title page (first image) shown as the thumbnail, if the article has any images.
+    thumbnail: Option<String>,
 }
 
 #[derive(Template)]
@@ -42,6 +49,7 @@ fn main() -> anyhow::Result<()> {
                 opt.input.join(&category).join(&article),
                 &["avif", "jpg", "png"],
             )?;
+            let thumbnail = pages.first().cloned();
             let a = Article {
                 name: article.to_string(),
                 pages,
@@ -51,7 +59,10 @@ fn main() -> anyhow::Result<()> {
                 &a.render()?,
             )?;
 
-            articles.push(article.to_string());
+            articles.push(ArticleEntry {
+                name: article.to_string(),
+                thumbnail,
+            });
         }
         let c = Category {
             name: category.to_string(),

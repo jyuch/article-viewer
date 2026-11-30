@@ -1,21 +1,63 @@
-<html lang="jp">
+<html lang="ja">
 
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ name }}</title>
     <style>
-        img {
-            width: 100%;
-            height: auto;
+        body {
+            margin: 0;
+            padding: 8px;
+        }
+
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .articles a {
             display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .thumbnail {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            display: block;
+            background: #ddd;
+        }
+
+        .title {
+            margin-top: 4px;
+            font-size: 0.85em;
+            line-height: 1.3;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            word-break: break-all;
         }
     </style>
 </head>
 
 <body>
-<ul>
+<ul class="articles">
     {% for article in articles %}
     <li>
-        <a href="./{{ article }}/">{{ article }}</a>
+        <a href="./{{ article.name }}/">
+            {% if let Some(thumbnail) = article.thumbnail %}
+            <img class="thumbnail" loading="lazy" src="./{{ article.name }}/{{ thumbnail }}" alt="">
+            {% else %}
+            <div class="thumbnail"></div>
+            {% endif %}
+            <div class="title">{{ article.name }}</div>
+        </a>
     </li>
     {% endfor %}
 </ul>
